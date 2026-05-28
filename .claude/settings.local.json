@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/mohit/**)",
+      "Read(//home/mohit/Android/**)",
+      "Bash(lsblk -o NAME,MOUNTPOINT,LABEL,SIZE)"
+    ]
+  }
+}
