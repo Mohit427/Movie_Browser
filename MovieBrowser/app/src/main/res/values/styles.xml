@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Main application theme. Extends Leanback so all Leanback components
+        (SearchSupportFragment, ObjectAdapter rows, etc.) keep their defaults.
+    -->
+    <style name="Theme.TVK" parent="Theme.Leanback">
+        <item name="android:windowBackground">@color/tv_background</item>
+        <item name="android:colorBackground">@color/tv_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!--
+        Style for the native player overlay buttons.
+        Uses the focus-selector drawable as the background so the button
+        visually highlights when it receives D-pad focus.
+    -->
+    <!--
+        android:layout_width / layout_height are layout-params and cannot
+        be placed inside a <style> block — they are set directly in the XML.
+    -->
+    <style name="Widget.TVK.PlayerButton" parent="android:Widget.ImageButton">
+        <item name="android:background">@drawable/btn_focus_selector</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">false</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:padding">12dp</item>
+    </style>
+</resources>

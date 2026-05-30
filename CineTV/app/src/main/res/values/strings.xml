@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">CineTV</string>
+    <string name="search_hint">Search movies…</string>
+    <string name="trending">Trending Today</string>
+    <string name="popular">Popular</string>
+    <string name="top_rated">Top Rated</string>
+    <string name="play_now">Play Now</string>
+    <string name="more_info">More Info</string>
+    <string name="back">Back</string>
+</resources>

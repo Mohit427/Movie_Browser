@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Root FrameLayout applies the TV safe-zone (overscan) margin on all sides.
+    The inner FrameLayout is the fragment container — it sits within the
+    safe zone so the Leanback SearchSupportFragment's search bar and results
+    grid are never clipped by TV overscan.
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/fragment_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    android:background="@color/tv_background"
+    android:padding="@dimen/overscan_margin">
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>

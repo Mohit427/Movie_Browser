@@ -1,5 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WebView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/web_view"
+<!--
+    Player screen layout.
+
+    Layer 1 — WebView: full-screen, no margins (video must fill everything).
+    Layer 2 — Overlay: semi-transparent dark strip anchored to the bottom.
+               Contains Rewind / Play-Pause / Forward buttons in a row.
+               Starts with alpha=0 / visibility=GONE; the Activity animates
+               it in when any D-pad key is pressed and fades it out after
+               4 seconds of inactivity.
+
+    Focus routing:
+      Rewind  → nextFocusRight = btnPlayPause
+      Play    → nextFocusLeft  = btnRewind   | nextFocusRight = btnForward
+      Forward → nextFocusLeft  = btnPlayPause
+
+    All Up/Down focus on the buttons intentionally loops back to the same
+    button (there is nothing above/below the overlay bar).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Layer 1: video WebView — full screen, no safe-zone padding -->
+    <WebView
+        android:id="@+id/web_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Layer 2: player overlay (auto-hide) -->
+    <LinearLayout
+        android:id="@+id/player_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/tv_overlay_bg"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="@dimen/player_overlay_bottom"
+        android:paddingStart="@dimen/overscan_margin"
+        android:paddingEnd="@dimen/overscan_margin"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <!-- Rewind 10 s -->
+        <ImageButton
+            android:id="@+id/btn_rewind"
+            style="@style/Widget.TVK.PlayerButton"
+            android:layout_width="@dimen/player_btn_size"
+            android:layout_height="@dimen/player_btn_size"
+            android:layout_marginEnd="@dimen/player_btn_gap"
+            android:contentDescription="@string/player_rewind"
+            android:nextFocusLeft="@id/btn_rewind"
+            android:nextFocusRight="@id/btn_play_pause"
+            android:nextFocusUp="@id/btn_rewind"
+            android:nextFocusDown="@id/btn_rewind"
+            android:src="@drawable/ic_rewind" />
+
+        <!-- Play / Pause -->
+        <ImageButton
+            android:id="@+id/btn_play_pause"
+            style="@style/Widget.TVK.PlayerButton"
+            android:layout_width="@dimen/player_btn_size"
+            android:layout_height="@dimen/player_btn_size"
+            android:layout_marginEnd="@dimen/player_btn_gap"
+            android:contentDescription="@string/player_play_pause"
+            android:nextFocusLeft="@id/btn_rewind"
+            android:nextFocusRight="@id/btn_forward"
+            android:nextFocusUp="@id/btn_play_pause"
+            android:nextFocusDown="@id/btn_play_pause"
+            android:src="@drawable/ic_play" />
+
+        <!-- Forward 10 s -->
+        <ImageButton
+            android:id="@+id/btn_forward"
+            style="@style/Widget.TVK.PlayerButton"
+            android:layout_width="@dimen/player_btn_size"
+            android:layout_height="@dimen/player_btn_size"
+            android:contentDescription="@string/player_forward"
+            android:nextFocusLeft="@id/btn_play_pause"
+            android:nextFocusRight="@id/btn_forward"
+            android:nextFocusUp="@id/btn_forward"
+            android:nextFocusDown="@id/btn_forward"
+            android:src="@drawable/ic_forward" />
+
+    </LinearLayout>
+
+</FrameLayout>

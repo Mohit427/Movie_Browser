@@ -3,7 +3,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Required for Android TV / Leanback -->
     <uses-feature android:name="android.software.leanback" android:required="true" />
+    <!-- Touch is optional (Shield has no touchscreen) -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <application
@@ -11,11 +13,19 @@
         android:banner="@drawable/ic_banner"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.Leanback">
+        android:theme="@style/Theme.TVK">
 
+        <!--
+            Main / launcher activity.
+
+            configChanges: keyboard|keyboardHidden|navigation
+              Prevents activity recreation when the Leanback on-screen keyboard
+              appears/disappears or when the D-pad navigation state changes.
+        -->
         <activity
             android:name=".SearchActivity"
             android:exported="true"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,9 +33,17 @@
             </intent-filter>
         </activity>
 
+        <!--
+            Player activity.
+
+            configChanges: keyboard|keyboardHidden|navigation|orientation|screenSize
+              Also guards against orientation / screen-size changes that some
+              Shield firmware versions fire when HDMI resolution changes.
+        -->
         <activity
             android:name=".WebViewActivity"
             android:exported="false"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize"
             android:screenOrientation="landscape" />
 
     </application>

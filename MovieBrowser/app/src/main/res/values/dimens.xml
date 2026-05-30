@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TV overscan safe-zone: ~5 % of 480p height, scales up naturally -->
+    <dimen name="overscan_margin">24dp</dimen>
+
+    <!-- Player overlay control button size -->
+    <dimen name="player_btn_size">64dp</dimen>
+    <!-- Gap between player buttons -->
+    <dimen name="player_btn_gap">32dp</dimen>
+    <!-- Player overlay bottom padding -->
+    <dimen name="player_overlay_bottom">48dp</dimen>
+
+    <!-- Movie card corner radius -->
+    <dimen name="card_corner_radius">8dp</dimen>
+</resources>

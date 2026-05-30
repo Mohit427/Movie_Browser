@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary focus/highlight colour — vivid indigo -->
+    <color name="tv_focus">#5C6BC0</color>
+    <!-- Darker pressed state -->
+    <color name="tv_focus_pressed">#3949AB</color>
+    <!-- Player overlay background (semi-transparent dark) -->
+    <color name="tv_overlay_bg">#CC000000</color>
+    <!-- Card/surface background -->
+    <color name="tv_surface">#1A1A2E</color>
+    <!-- Window background -->
+    <color name="tv_background">#0F0F1A</color>
+    <!-- Primary text -->
+    <color name="tv_text_primary">#FFFFFF</color>
+    <!-- Secondary / dim text -->
+    <color name="tv_text_secondary">#B0BEC5</color>
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+</resources>
